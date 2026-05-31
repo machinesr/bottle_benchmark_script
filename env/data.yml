@@ -1,0 +1,27 @@
+name: bottle-data
+channels: [conda-forge, pytorch, nvidia, defaults]
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch>=2.4
+  - pytorch-cuda=12.1
+  - torchvision
+  - numpy>=2.0,<3
+  - pip:
+      - objaverse==0.1.7
+      - trimesh>=4.5
+      - pymeshfix==0.17.0
+      - open3d==0.18.0
+      - pyglet<2
+      - Pillow
+      - tqdm
+      - pandas
+      - pyyaml
+      - huggingface_hub
+      - transformers==4.45.*
+      - accelerate
+      - einops
+      - qwen-vl-utils
+      - requests
+      - scikit-learn
+      - matplotlib

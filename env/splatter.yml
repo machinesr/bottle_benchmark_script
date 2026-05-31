@@ -1,0 +1,56 @@
+name: splatter
+channels:
+  - nvidia/label/cuda-12.1.0
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  # Hard-pinned: this channel only contains 12.1.0 packages
+  - cuda-toolkit=12.1.0
+
+  # System libs
+  - libgl=1.*
+  - libglib=2.*
+
+  # Build tools (compile gaussian rasterizer)
+  - ninja
+  - "setuptools<70"
+  - wheel
+  - gcc_linux-64=11.*
+  - gxx_linux-64=11.*
+
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.1.2
+      - torchvision==0.16.2
+      - torchaudio==2.1.2
+
+      - hydra-core==1.3.2
+      - omegaconf==2.3.0
+      - einops==0.7.0
+      - timm==0.9.12
+      - lpips==0.1.4
+      - imageio==2.34.0
+      - imageio-ffmpeg==0.4.9
+      - pillow==10.2.0
+      - numpy==1.26.4
+      - tqdm
+      - rich
+      - pyyaml
+
+      - huggingface_hub==0.20.3
+      - safetensors==0.4.2
+
+      - tensorboard==2.16.2
+      - wandb==0.16.4
+
+      - trimesh==4.1.7
+      - pymeshlab==2023.12.post1
+      - scipy==1.12.0
+      - scikit-image==0.22.0
+      - opencv-python==4.9.0.80
+      - point-cloud-utils==0.30.4
+      - mcubes==0.1.5

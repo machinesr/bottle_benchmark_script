@@ -1,0 +1,70 @@
+name: openlrm
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  # CUDA toolkit (matches PyTorch cu121 wheels)
+  - pytorch-cuda=12.1
+  - cuda-toolkit=12.1
+
+  # System libs Blender/rendering tools sometimes need at import time
+  - libgl=1.*
+  - libglib=2.*
+
+  - pip:
+      # ---- Core: PyTorch 2.1.2 + CUDA 12.1 (OpenLRM-tested combo) ----
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.1.2
+      - torchvision==0.16.2
+      - torchaudio==2.1.2
+
+      # ---- xFormers built against torch 2.1.2 / cu121 ----
+      # Required for memory-efficient attention in DINOv2 encoder.
+      - xformers==0.0.23.post1
+
+      # ---- HF + training stack ----
+      - accelerate==0.27.2
+      - transformers==4.36.2
+      - safetensors==0.4.2
+      - huggingface_hub==0.20.3
+      - diffusers==0.25.1
+
+      # ---- Config / training utils ----
+      - omegaconf==2.3.0
+      - einops==0.7.0
+      - timm==0.9.12
+      - tqdm
+      - pyyaml
+      - rich
+
+      # ---- Data / image / mesh I/O ----
+      - numpy==1.26.4         # 1.x; many deps still incompatible with 2.x
+      - pillow==10.2.0
+      - opencv-python==4.9.0.80
+      - imageio==2.34.0
+      - imageio-ffmpeg==0.4.9
+      - trimesh==4.1.7
+      - pygltflib==1.16.1
+      - pymeshlab==2023.12.post1   # mesh ops for eval pipeline
+      - scikit-image==0.22.0
+
+      # ---- Mesh extraction (marching cubes for eval) ----
+      - mcubes==0.1.5         # PyMCubes for triplane -> mesh
+      # Alternative: scikit-image has marching_cubes too; mcubes is faster.
+
+      # ---- Logging ----
+      - tensorboard==2.16.2
+      - wandb==0.16.4         # optional; either log via tb or wandb
+
+      # ---- Eval metrics (Chamfer, IoU helpers) ----
+      - scipy==1.12.0
+      - point-cloud-utils==0.30.4   # chamfer + sampling
+
+      # ---- Repo install (run AFTER cloning OpenLRM) ----
+      # cd OpenLRM && pip install -e .   # do this manually after env activate

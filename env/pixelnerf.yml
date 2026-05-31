@@ -1,0 +1,26 @@
+name: pixelnerf
+channels:
+  - defaults
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - torch==2.1.2 --index-url https://download.pytorch.org/whl/cu121
+    - torchvision==0.16.2 --index-url https://download.pytorch.org/whl/cu121
+    - pyhocon==0.3.60
+    - dotmap==1.3.30
+    - opencv-python==4.10.0.84
+    - imageio==2.34.2
+    - imageio-ffmpeg==0.5.1
+    - scikit-image==0.24.0
+    - tensorboard==2.17.0
+    - matplotlib==3.9.2
+    - tqdm
+    - pyyaml
+    - Pillow==10.4.0
+    - numpy==1.26.4
+    - trimesh==4.4.4
+    - mcubes==0.1.5
+    - pymeshfix==0.17.0
